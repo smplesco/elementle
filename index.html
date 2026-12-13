@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<!--
+Elementle
+Made by smplesco
+Copyright (c) 2026 Simon Plesco
+All Rights Reserved
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elementle — Guess the Element</title>
+<meta name="description" content="Elementle is a periodic table guessing game. Guess the mystery element, and every guess reveals clues. A new Daily puzzle every day. Coming soon to iPhone.">
+<meta property="og:title" content="Elementle — Guess the Element">
+<meta property="og:description" content="Guess the mystery element. Every guess reveals clues. A new one every day.">
+<meta property="og:image" content="https://smplesco.github.io/elementle/img/og.png">
+<meta property="og:url" content="https://smplesco.github.io/elementle/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0c10">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root {
+  --bg: #0a0c10; --bg2: #0e1117; --surface: rgba(255,255,255,0.04); --border: rgba(255,255,255,0.08);
+  --text: #e8eaf2; --text2: #8b90a4; --accent: #4af0b4; --accent2: #7b6ff0; --gold: #f0c040;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'DM Sans', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(74,240,180,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 110%, rgba(123,111,240,0.08) 0%, transparent 60%);
+  background-attachment: fixed; min-height: 100vh;
+}
+main { max-width: 980px; margin: 0 auto; padding: 56px 20px 40px; }
+.hero { display: flex; gap: 48px; align-items: center; flex-wrap: wrap; }
+.hero-text { flex: 1 1 340px; }
+.hero img.icon { width: 96px; height: 96px; border-radius: 22px; margin-bottom: 20px; box-shadow: 0 12px 40px rgba(0,0,0,0.5); }
+h1 {
+  font-family: 'Space Mono', monospace; font-size: clamp(2.4rem, 6vw, 3.4rem); line-height: 1.1; letter-spacing: -1px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.tagline { font-size: 1.25rem; margin: 12px 0 8px; font-weight: 600; }
+.lede { color: var(--text2); font-size: 1.02rem; max-width: 460px; }
+.cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; padding: 13px 22px; border-radius: 12px;
+  font-weight: 700; font-size: 1rem; text-decoration: none; border: none; }
+.cta.soon { background: var(--surface); color: var(--text); border: 1px solid rgba(240,192,64,0.45); cursor: default; }
+.cta.soon b { color: var(--gold); }
+.cta.store { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #000; }
+.shots { flex: 1 1 420px; display: flex; gap: 14px; justify-content: center; }
+.shots img { width: 31%; max-width: 200px; border-radius: 18px; border: 1px solid var(--border); box-shadow: 0 16px 48px rgba(0,0,0,0.5); }
+.shots img:nth-child(2) { transform: translateY(-18px); }
+.features { margin-top: 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.feature { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+.feature h3 { font-size: 0.98rem; margin-bottom: 4px; }
+.feature p { color: var(--text2); font-size: 0.9rem; }
+footer { max-width: 980px; margin: 0 auto; padding: 28px 20px 48px; color: var(--text2); font-size: 0.88rem;
+  display: flex; gap: 18px; flex-wrap: wrap; border-top: 1px solid var(--border); }
+footer a { color: var(--text2); }
+footer a:hover { color: var(--accent); }
+footer .spacer { flex: 1; }
+@media (max-width: 640px) { main { padding-top: 36px; } .hero { gap: 36px; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <img class="icon" src="img/icon-512.png" alt="Elementle app icon">
+      <h1>Elementle</h1>
+      <p class="tagline">Guess the mystery element.</p>
+      <p class="lede">Every guess reveals clues about its atomic number, mass, group, period, category and more. Green means exact, yellow means close, and arrows point you the right way.</p>
+      <!-- when the app is live: paste its App Store link into APP_STORE_URL at the bottom of this file -->
+      <span class="cta soon" id="cta">📱 <b>Coming soon</b> to iPhone</span>
+    </div>
+    <div class="shots">
+      <img src="img/1-daily.jpg" alt="Elementle Daily puzzle with three guesses">
+      <img src="img/2-solved.jpg" alt="Elementle solved, showing Lanthanum">
+      <img src="img/3-periodic-table.jpg" alt="Elementle periodic table view">
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feature"><h3>📅 A new Daily every day</h3><p>Everyone gets the same element. Free, forever, with a streak to keep alive.</p></div>
+    <div class="feature"><h3>🎲 Random &amp; ⏱ Timed</h3><p>Three free games a day, or unlimited with Elementle Unlimited.</p></div>
+    <div class="feature"><h3>🔬 Built for chemistry nerds</h3><p>All 118 elements, a tappable periodic table and fun facts after every round.</p></div>
+    <div class="feature"><h3>✈️ Works offline</h3><p>No account, no ads, no tracking. Your stats stay on your phone.</p></div>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 Simon Plesco (smplesco)</span>
+  <span class="spacer"></span>
+  <a href="privacy.html">Privacy Policy</a>
+  <a id="support" href="https://github.com/smplesco/elementle/issues">Support</a>
+</footer>
+
+<script>
+// paste the App Store link here once the app is approved, e.g. 'https://apps.apple.com/app/id1234567890'
+const APP_STORE_URL = '';
+if (APP_STORE_URL) {
+  const old = document.getElementById('cta');
+  const a = document.createElement('a');
+  a.className = 'cta store'; a.href = APP_STORE_URL; a.textContent = 'Download on the App Store';
+  old.replaceWith(a);
+}
+</script>
+</body>
+</html>
