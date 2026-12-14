@@ -9,84 +9,246 @@ All Rights Reserved
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Elementle — Guess the Element</title>
-<meta name="description" content="Elementle is a periodic table guessing game. Guess the mystery element, and every guess reveals clues. A new Daily puzzle every day. Coming soon to iPhone.">
-<meta property="og:title" content="Elementle — Guess the Element">
-<meta property="og:description" content="Guess the mystery element. Every guess reveals clues. A new one every day.">
+<title>Elementle: Guess the Mystery Element</title>
+<meta name="description" content="Elementle is a periodic table guessing game for iPhone. Each guess gives you five clues that point to the mystery element, and there's a new one every day.">
+<meta property="og:title" content="Elementle: Guess the Mystery Element">
+<meta property="og:description" content="Each guess gives you five clues that point to the answer. A new mystery element every day.">
 <meta property="og:image" content="https://smplesco.github.io/elementle/img/og.png">
 <meta property="og:url" content="https://smplesco.github.io/elementle/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0a0c10">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&family=DM+Sans:wght@400;500;600;700&display=swap');
+/* Archivo, SIL Open Font License 1.1, see fonts/OFL.txt */
+@font-face {
+  font-family: 'Elementle Display'; src: url('fonts/archivo.woff2') format('woff2');
+  font-weight: 500 800; font-stretch: 100% 125%; font-display: swap;
+}
+/* white paper or black, like the app, following the visitor's phone */
 :root {
-  --bg: #0a0c10; --bg2: #0e1117; --surface: rgba(255,255,255,0.04); --border: rgba(255,255,255,0.08);
-  --text: #e8eaf2; --text2: #8b90a4; --accent: #4af0b4; --accent2: #7b6ff0; --gold: #f0c040;
+  --paper: #FFFFFF; --ink: #111114; --fog: #6C6C70; --slate: #F2F2F7; --slate2: #E9E9EE; --line: rgba(60,60,67,0.16);
+  --dash: rgba(60,60,67,0.32); --bezel: #1C1C1E; --shadow: rgba(0,0,0,0.14);
+  --match: #46B36B; --close: #E6B53C; --tile-ink: #121212; --gold: #946300;
+  --display: 'Elementle Display', 'Arial Black', system-ui, sans-serif;
+  --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Inter, Roboto, 'Helvetica Neue', sans-serif;
+  color-scheme: light dark;
 }
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #000000; --ink: #F2F2F7; --fog: #8E8E93; --slate: #1C1C1E; --slate2: #2C2C2E; --line: rgba(84,84,88,0.5);
+    --dash: rgba(235,235,245,0.3); --bezel: #2C2C2E; --shadow: rgba(0,0,0,0.6); --gold: #F0BE4A;
+  }
+}
+/* the app's classic category colors */
+.cat-alkali { --cat: #F2826F; } .cat-alkaline { --cat: #F5AC63; } .cat-transition { --cat: #EDB7CB; }
+.cat-post { --cat: #A9C9BC; } .cat-metalloid { --cat: #79D1C3; } .cat-nonmetal { --cat: #BDE27E; }
+.cat-halogen { --cat: #F1DE74; } .cat-noble { --cat: #B3A8F2; } .cat-lanthanide { --cat: #93C8F4; } .cat-actinide { --cat: #DBAAE9; }
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: 'DM Sans', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6;
-  background-image:
-    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(74,240,180,0.08) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 40% at 80% 110%, rgba(123,111,240,0.08) 0%, transparent 60%);
-  background-attachment: fixed; min-height: 100vh;
-}
-main { max-width: 980px; margin: 0 auto; padding: 56px 20px 40px; }
-.hero { display: flex; gap: 48px; align-items: center; flex-wrap: wrap; }
-.hero-text { flex: 1 1 340px; }
-.hero img.icon { width: 96px; height: 96px; border-radius: 22px; margin-bottom: 20px; box-shadow: 0 12px 40px rgba(0,0,0,0.5); }
-h1 {
-  font-family: 'Space Mono', monospace; font-size: clamp(2.4rem, 6vw, 3.4rem); line-height: 1.1; letter-spacing: -1px;
-  background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-}
-.tagline { font-size: 1.25rem; margin: 12px 0 8px; font-weight: 600; }
-.lede { color: var(--text2); font-size: 1.02rem; max-width: 460px; }
-.cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; padding: 13px 22px; border-radius: 12px;
-  font-weight: 700; font-size: 1rem; text-decoration: none; border: none; }
-.cta.soon { background: var(--surface); color: var(--text); border: 1px solid rgba(240,192,64,0.45); cursor: default; }
-.cta.soon b { color: var(--gold); }
-.cta.store { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #000; }
-.shots { flex: 1 1 420px; display: flex; gap: 14px; justify-content: center; }
-.shots img { width: 31%; max-width: 200px; border-radius: 18px; border: 1px solid var(--border); box-shadow: 0 16px 48px rgba(0,0,0,0.5); }
-.shots img:nth-child(2) { transform: translateY(-18px); }
-.features { margin-top: 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
-.feature { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
-.feature h3 { font-size: 0.98rem; margin-bottom: 4px; }
-.feature p { color: var(--text2); font-size: 0.9rem; }
-footer { max-width: 980px; margin: 0 auto; padding: 28px 20px 48px; color: var(--text2); font-size: 0.88rem;
-  display: flex; gap: 18px; flex-wrap: wrap; border-top: 1px solid var(--border); }
-footer a { color: var(--text2); }
-footer a:hover { color: var(--accent); }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--paper); color: var(--ink); font: 17px/1.5 var(--sans); }
+a { color: inherit; }
+main { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+section { padding: 72px 0 0; }
+h2 { font-family: var(--display); font-stretch: 112%; font-weight: 800; font-size: clamp(26px, 4vw, 34px); line-height: 1.1; letter-spacing: -0.4px; margin-bottom: 12px; }
+.sub { color: var(--fog); max-width: 560px; }
+
+/* ---- hero ---- */
+.hero { padding: 56px 0 0; display: grid; grid-template-columns: auto 1fr; column-gap: 22px; align-items: start; }
+.hero .icon { width: 84px; height: 84px; border-radius: 19px; box-shadow: 0 8px 24px var(--shadow); }
+.wordmark { font-family: var(--display); font-stretch: 125%; font-weight: 800; font-size: clamp(44px, 8vw, 76px); line-height: 0.95; letter-spacing: -1px; }
+.tagline { font-family: var(--display); font-stretch: 112%; font-weight: 700; font-size: clamp(21px, 3vw, 27px); margin-top: 10px; }
+.lede { grid-column: 1 / -1; color: var(--fog); font-size: 19px; max-width: 600px; margin-top: 26px; }
+.get { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 26px; }
+.cta { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px; border-radius: 14px; font-weight: 600; font-size: 17px; text-decoration: none; }
+.cta svg { width: 20px; height: 20px; }
+.cta.soon { border: 1.5px dashed var(--dash); color: var(--ink); }
+.cta.store { background: var(--ink); color: var(--paper); }
+.get .note { color: var(--fog); font-size: 15px; }
+
+/* ---- screenshots ---- */
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 56px; }
+.shot { margin: 0; }
+.phone { padding: 7px; border-radius: 40px; background: var(--bezel); box-shadow: 0 22px 50px var(--shadow); max-width: 300px; margin: 0 auto; }
+.phone img { display: block; width: 100%; height: auto; aspect-ratio: 720 / 1565; border-radius: 33px; }
+.shot figcaption { max-width: 300px; margin: 18px auto 0; font-size: 16px; color: var(--fog); }
+.shot figcaption b { display: block; color: var(--ink); font-weight: 600; }
+
+/* ---- one guess, explained ---- */
+.how { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 48px; align-items: start; margin-top: 28px; }
+.card-wrap { position: sticky; top: 24px; }
+.mystery { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+.qtile { width: 64px; height: 74px; border-radius: 8px; border: 1.5px dashed var(--dash); display: flex; align-items: center; justify-content: center; font-family: var(--display); font-stretch: 125%; font-weight: 800; font-size: 28px; color: var(--fog); }
+.mystery b { display: block; font-size: 18px; }
+.mystery span { color: var(--fog); font-size: 15px; }
+.guess { display: grid; grid-template-columns: 92px repeat(2, minmax(0, 1fr)); grid-auto-rows: 52px; gap: 3px; }
+.etile { grid-row: 1 / span 3; position: relative; border-radius: 9px; background: var(--cat); color: var(--tile-ink); }
+.etile .z { position: absolute; top: 8px; left: 10px; font-family: var(--display); font-weight: 700; font-size: 14px; }
+.etile .s { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-62%); text-align: center; font-family: var(--display); font-stretch: 125%; font-weight: 800; font-size: 36px; }
+.etile .n { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-size: 13px; font-weight: 600; }
+.clue { position: relative; border-radius: 7px; padding: 0 9px 8px; display: flex; align-items: flex-end; gap: 3px; background: var(--slate); color: var(--ink); }
+.clue::before { content: attr(data-label); position: absolute; top: 7px; left: 9px; font-size: 12px; font-weight: 500; opacity: 0.7; }
+.clue .v { font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1; }
+.clue .v.w { font-family: var(--sans); font-weight: 600; font-size: 17px; }
+.clue .a { font-weight: 700; font-size: 18px; line-height: 1; }
+.clue.wide { grid-column: span 2; }
+.clue.g { background: var(--match); color: var(--tile-ink); }
+.clue.y { background: var(--close); color: var(--tile-ink); }
+.key { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; font-size: 15px; color: var(--fog); }
+.key span { display: inline-flex; align-items: center; gap: 7px; }
+.key i { width: 14px; height: 14px; border-radius: 4px; }
+.key .k-g { background: var(--match); } .key .k-y { background: var(--close); } .key .k-n { background: var(--slate2); }
+.clues { list-style: none; border-top: 1px solid var(--line); }
+.clues li { display: grid; grid-template-columns: 92px 1fr; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.clues b { font-weight: 600; }
+.clues p { color: var(--fog); }
+.clues .eg { color: var(--ink); }
+.aside { margin-top: 22px; color: var(--fog); font-size: 16px; max-width: 520px; }
+.aside b { color: var(--ink); font-weight: 600; }
+
+/* ---- modes, collecting, Unlimited ---- */
+.list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; margin-top: 26px; border-top: 1px solid var(--line); }
+.list div { padding: 15px 0; border-bottom: 1px solid var(--line); }
+.list h3 { font-size: 17px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+.list h3 i { width: 12px; height: 12px; border-radius: 3px; background: var(--cat); flex: none; }
+.list p { color: var(--fog); font-size: 16px; margin-left: 22px; }
+.tag { font-size: 13px; font-weight: 600; color: var(--gold); }
+.unl { margin-top: 26px; padding: 28px; border-radius: 18px; background: var(--slate); display: grid; grid-template-columns: 1fr 1fr; gap: 8px 40px; }
+.unl h3 { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+.unl h3 svg { width: 26px; height: 26px; color: var(--gold); }
+.unl ul { list-style: none; }
+.unl li { padding: 6px 0 6px 26px; position: relative; }
+.unl li::before { content: ''; position: absolute; left: 2px; top: 12px; width: 12px; height: 7px; border-left: 2.4px solid var(--match); border-bottom: 2.4px solid var(--match); transform: rotate(-45deg); }
+.unl p { color: var(--fog); align-self: center; }
+
+footer { width: calc(100% - 48px); max-width: 1012px; margin: 88px auto 0; padding: 26px 0 48px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 10px 22px; color: var(--fog); font-size: 15px; }
 footer .spacer { flex: 1; }
-@media (max-width: 640px) { main { padding-top: 36px; } .hero { gap: 36px; } }
+footer a { text-decoration: none; }
+footer a:hover { color: var(--ink); text-decoration: underline; }
+a:focus-visible, .cta:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+
+@media (max-width: 820px) {
+  .how { grid-template-columns: 1fr; gap: 32px; }
+  .card-wrap { position: static; max-width: 400px; }
+  .list, .unl { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  main { padding: 0 20px; }
+  footer { width: calc(100% - 40px); margin-top: 64px; }
+  section { padding-top: 56px; }
+  .hero { padding-top: 36px; column-gap: 16px; }
+  .hero .icon { width: 64px; height: 64px; border-radius: 15px; }
+  .lede { font-size: 18px; }
+  /* phones swipe sideways on small screens */
+  .shots { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 18px; margin: 40px -20px 0; padding: 0 20px 24px; scrollbar-width: none; }
+  .shots::-webkit-scrollbar { display: none; }
+  .shot { flex: 0 0 72%; scroll-snap-align: center; }
+  .clues li { grid-template-columns: 76px 1fr; gap: 12px; }
+  .unl { padding: 22px; }
+}
 </style>
 </head>
 <body>
 <main>
-  <section class="hero">
-    <div class="hero-text">
-      <img class="icon" src="img/icon-512.png" alt="Elementle app icon">
-      <h1>Elementle</h1>
+  <header class="hero">
+    <img class="icon" src="img/icon-512.png" alt="Elementle app icon" width="84" height="84">
+    <div>
+      <h1 class="wordmark">Elementle</h1>
       <p class="tagline">Guess the mystery element.</p>
-      <p class="lede">Every guess reveals clues about its atomic number, mass, group, period, category and more. Green means exact, yellow means close, and arrows point you the right way.</p>
-      <!-- when the app is live: paste its App Store link into APP_STORE_URL at the bottom of this file -->
-      <span class="cta soon" id="cta">📱 <b>Coming soon</b> to iPhone</span>
     </div>
-    <div class="shots">
-      <img src="img/1-daily.jpg" alt="Elementle Daily puzzle with three guesses">
-      <img src="img/2-solved.jpg" alt="Elementle solved, showing Lanthanum">
-      <img src="img/3-periodic-table.jpg" alt="Elementle periodic table view">
+    <p class="lede">Pick any element from the periodic table. Each guess gives you five clues that point to the answer, and there's a new mystery element every day.</p>
+    <div class="get">
+      <!-- when the app is live: paste its App Store link into APP_STORE_URL at the bottom of this file -->
+      <span class="cta soon" id="cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg>Coming soon to iPhone</span>
+      <span class="note">Free to play. Elementle Unlimited is a one-time purchase.</span>
+    </div>
+  </header>
+
+  <div class="shots">
+    <figure class="shot">
+      <div class="phone"><picture><source srcset="img/1-daily-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/1-daily-light.jpg" alt="Today's mystery element after three guesses: copper, calcium and iron, each with five colored clues" width="720" height="1565" loading="eager"></picture></div>
+      <figcaption><b>Five clues on every guess</b>Number, group, row, state and family, each green, yellow or gray.</figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="phone"><picture><source srcset="img/2-practice-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/2-practice-light.jpg" alt="The practice round, with a tip explaining that the arrow on the Group clue means the answer is further right" width="720" height="1565" loading="lazy"></picture></div>
+      <figcaption><b>A practice round to start</b>Tips walk you through each clue the first time you play.</figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="phone"><picture><source srcset="img/3-collection-dark.jpg" media="(prefers-color-scheme: dark)"><img src="img/3-collection-light.jpg" alt="The collection: a periodic table filling in with every element solved, and progress for each family" width="720" height="1565" loading="lazy"></picture></div>
+      <figcaption><b>Your own periodic table</b>Every element you solve fills in your collection.</figcaption>
+    </figure>
+  </div>
+
+  <section id="how">
+    <h2>How a guess works</h2>
+    <p class="sub">Say you guess iron and the answer is zinc. Here's what you'd see.</p>
+    <div class="how">
+      <div class="card-wrap">
+        <div class="mystery"><div class="qtile">?</div><div><b>Mystery element</b><span>Higher atomic number than Iron (26).</span></div></div>
+        <div class="guess" role="img" aria-label="A guess of iron: Number 26, yellow, arrow up. Group 8, gray, arrow right. Row 4, green. State solid, green. Family transition metal, green.">
+          <div class="etile cat-transition"><span class="z">26</span><span class="s">Fe</span><span class="n">Iron</span></div>
+          <div class="clue y" data-label="Number"><span class="v">26</span><span class="a">↑</span></div>
+          <div class="clue" data-label="Group"><span class="v">8</span><span class="a">→</span></div>
+          <div class="clue g" data-label="Row"><span class="v">4</span></div>
+          <div class="clue g" data-label="State"><span class="v w">Solid</span></div>
+          <div class="clue g wide" data-label="Family"><span class="v w">Transition metal</span></div>
+        </div>
+        <div class="key"><span><i class="k-g"></i>Match</span><span><i class="k-y"></i>Close</span><span><i class="k-n"></i>Not close</span></div>
+      </div>
+      <div>
+        <ul class="clues">
+          <li><b>Number</b><p>The atomic number. <span class="eg">26 ↑</span> means the answer's number is higher, and yellow means it's within 5.</p></li>
+          <li><b>Group</b><p>The column on the periodic table. <span class="eg">8 →</span> means the answer is further right.</p></li>
+          <li><b>Row</b><p>The row on the table. Green means the answer is in row 4 too. Otherwise ↑ or ↓ points to its row.</p></li>
+          <li><b>State</b><p>Solid, liquid or gas at room temperature.</p></li>
+          <li><b>Family</b><p>The kind of element, like noble gas or transition metal.</p></li>
+        </ul>
+        <p class="aside">You get 8 guesses, a few hints, and a tappable periodic table to help. Want a harder game? <b>Expert clues</b> adds mass, electronegativity, density, melting and boiling points, and the year each element was found.</p>
+      </div>
     </div>
   </section>
 
-  <section class="features">
-    <div class="feature"><h3>📅 A new Daily every day</h3><p>Everyone gets the same element. Free, forever, with a streak to keep alive.</p></div>
-    <div class="feature"><h3>🎲 Random &amp; ⏱ Timed</h3><p>Three free games a day, or unlimited with Elementle Unlimited.</p></div>
-    <div class="feature"><h3>🔬 Built for chemistry nerds</h3><p>All 118 elements, a tappable periodic table and fun facts after every round.</p></div>
-    <div class="feature"><h3>✈️ Works offline</h3><p>No account, no ads, no tracking. Your stats stay on your phone.</p></div>
+  <section id="modes">
+    <h2>More ways to play</h2>
+    <p class="sub">The Daily is free every day. Free players also get 3 games a day across the other modes.</p>
+    <div class="list">
+      <div><h3><i class="cat-halogen"></i>Daily</h3><p>The same element for everyone, with a streak to keep going.</p></div>
+      <div><h3><i class="cat-nonmetal"></i>Random</h3><p>A new mystery element whenever you want one.</p></div>
+      <div><h3><i class="cat-alkaline"></i>Timed</h3><p>Find the element before the clock runs out.</p></div>
+      <div><h3><i class="cat-alkali"></i>Element rush</h3><p>Solve as many elements as you can in 3 minutes.</p></div>
+      <div><h3><i class="cat-metalloid"></i>Compounds</h3><p>Guess a compound from clues like its mass, its type and the elements in it.</p></div>
+      <div><h3><i class="cat-lanthanide"></i>Family packs</h3><p>Random games from one group, like noble gases or the first 20 elements.</p></div>
+      <div><h3><i class="cat-noble"></i>Daily archive <span class="tag">Unlimited</span></h3><p>Every past Daily, so you can catch up on days you missed.</p></div>
+    </div>
+  </section>
+
+  <section id="collect">
+    <h2>Collect and earn</h2>
+    <div class="list">
+      <div><h3><i class="cat-transition"></i>Collection</h3><p>Every element you solve fills in your own periodic table.</p></div>
+      <div><h3><i class="cat-post"></i>Matter</h3><p>Earn it by solving the Daily, reaching streak milestones and completing families.</p></div>
+      <div><h3><i class="cat-actinide"></i>Design profiles</h3><p>Spend matter on new looks for the app, from a lab notebook to neon.</p></div>
+      <div><h3><i class="cat-lanthanide"></i>Streak freezes</h3><p>Cover a missed day so your streak survives.</p></div>
+    </div>
+  </section>
+
+  <section id="unlimited">
+    <h2>Elementle Unlimited</h2>
+    <div class="unl">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12c-2-2.7-4-4-6-4a4 4 0 0 0 0 8c2 0 4-1.3 6-4zm0 0c2 2.7 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.3-6 4z"/></svg>One purchase, yours to keep</h3>
+      <ul>
+        <li>Unlimited games in every mode</li>
+        <li>Every past Daily in the archive</li>
+        <li>Repair a missed day and keep your streak</li>
+        <li>Hard mode, detailed stats and 5 hints a game</li>
+      </ul>
+      <p>The Daily stays free for everyone. There's no account, no ads and no tracking, and your progress stays on your phone.</p>
+    </div>
   </section>
 </main>
 
@@ -103,7 +265,8 @@ const APP_STORE_URL = '';
 if (APP_STORE_URL) {
   const old = document.getElementById('cta');
   const a = document.createElement('a');
-  a.className = 'cta store'; a.href = APP_STORE_URL; a.textContent = 'Download on the App Store';
+  a.className = 'cta store'; a.href = APP_STORE_URL;
+  a.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>Download on the App Store';
   old.replaceWith(a);
 }
 </script>

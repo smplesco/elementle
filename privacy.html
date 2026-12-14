@@ -3,24 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Elementle — Privacy Policy</title>
+<title>Elementle: Privacy Policy</title>
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.png">
 <style>
-  body { margin: 0; background: #0a0c10; color: #e8eaf2; font: 16px/1.65 system-ui, -apple-system, 'Segoe UI', sans-serif; }
-  main { max-width: 680px; margin: 0 auto; padding: 40px 20px 80px; }
-  h1 { font-size: 1.7rem; margin: 0 0 4px; color: #4af0b4; }
-  h2 { font-size: 1.1rem; margin: 28px 0 6px; }
-  p, li { color: #b9bdcc; }
-  a { color: #4af0b4; }
-  .muted { color: #8b90a4; font-size: 0.9rem; }
+  :root { --paper: #FFFFFF; --ink: #111114; --fog: #6C6C70; --line: rgba(60,60,67,0.16); }
+  @media (prefers-color-scheme: dark) { :root { --paper: #000000; --ink: #F2F2F7; --fog: #8E8E93; --line: rgba(84,84,88,0.5); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Inter, Roboto, sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 40px 22px 80px; }
+  .back { color: var(--fog); text-decoration: none; font-size: 15px; }
+  .back:hover { color: var(--ink); }
+  h1 { font-size: 30px; line-height: 1.2; letter-spacing: -0.3px; margin: 22px 0 4px; }
+  h2 { font-size: 19px; margin: 32px 0 6px; }
+  p, li { color: var(--fog); }
+  ul { padding-left: 22px; }
+  a { color: var(--ink); }
+  .date { font-size: 15px; margin: 0 0 24px; }
+  a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
 </style>
 </head>
 <body>
 <main>
+  <a class="back" href="./">← Elementle</a>
   <h1>Elementle Privacy Policy</h1>
-  <p class="muted">Last updated: December 13, 2026</p>
+  <p class="date">Last updated: December 14, 2026</p>
 
-  <p><a href="./">← Elementle</a></p>
   <p>Elementle is a periodic table guessing game for iPhone made by Simon Plesco (smplesco). This page explains what happens to your information when you play it.</p>
 
   <h2>The short version</h2>
@@ -31,14 +39,11 @@
   </ul>
 
   <h2>Game progress</h2>
-  <p>Your statistics, streak, settings and today's game are saved only on your device. They are never sent to me. Deleting the app deletes them.</p>
+  <p>Your statistics, streak, collection, matter, design profiles, settings and today's game are saved only on your device. They are never sent to me. Deleting the app deletes them.</p>
 
   <h2>Purchases</h2>
   <p>Elementle Unlimited is sold through Apple's in-app purchase system. Apple processes the payment, and I never see your name, payment card or Apple Account details. See <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>.</p>
   <p>The app uses <a href="https://www.revenuecat.com/">RevenueCat</a> to check whether Elementle Unlimited has been bought and to restore it on a new device. RevenueCat receives an anonymous ID created by the app, your purchase history for Elementle, and basic technical information such as the app version and device type. This anonymous ID is not linked to your name or contact details. See <a href="https://www.revenuecat.com/privacy">RevenueCat's privacy policy</a>.</p>
-
-  <h2>Fonts</h2>
-  <p>The game loads its fonts from Google Fonts. As with any website, Google's servers receive your IP address when they send the fonts. See <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
 
   <h2>Children</h2>
   <p>Elementle doesn't ask for or knowingly collect personal information from anyone, including children.</p>
